@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Tokens ─────────────────────────────────────────── */
+:root {
+  --navy:       #0D1B2A;
+  --navy-mid:   #162436;
+  --navy-light: #1E3148;
+  --cyan:       #00C9B1;
+  --cyan-dim:   rgba(0, 201, 177, 0.15);
+  --red:        #E63946;
+  --off-white:  #F0F4F8;
+  --muted:      #8D99AE;
+  --border:     rgba(255,255,255,0.08);
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  28px;
+  --shadow:     0 24px 64px rgba(0,0,0,0.5);
+  --transition: 160ms ease;
+}
+
+/* ── Reset & base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--off-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle dot-grid background */
+body {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Typography ─────────────────────────────────────── */
+h1.app-title {
+  text-align: center;
+  padding: 2rem 1rem 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--off-white);
+  margin-bottom: 0.25rem;
+}
+
+h3 {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── Overlay backdrop ───────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+  background: rgba(13, 27, 42, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2.75rem;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card__icon {
+  width: 44px;
+  height: 44px;
+  background: var(--cyan-dim);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.card__prompt {
+  font-size: 0.95rem;
+  color: var(--off-white);
+  line-height: 1.65;
+}
+
+.card__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn--ghost {
+  background: var(--navy-light);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn--ghost:hover { color: var(--off-white); border-color: rgba(255,255,255,0.2); }
+
+.btn--primary {
+  background: var(--cyan);
+  color: var(--navy);
+}
+.btn--primary:hover { opacity: 0.9; box-shadow: 0 0 20px rgba(0,201,177,0.35); }
+
+.btn--full { width: 100%; flex: none; }
+
+.btn:disabled { opacity: 0.35; pointer-events: none; }
+
+/* ── Edit / Options panel ────────────────────────────── */
+.edit-panel {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2.75rem;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+.edit-panel__header { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.options-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-light) transparent;
+}
+
+/* ── Option item ─────────────────────────────────────── */
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  user-select: none;
+}
+
+.option-item:hover { border-color: rgba(0,201,177,0.3); }
+.option-item--checked {
+  border-color: rgba(0,201,177,0.5);
+  background: rgba(0,201,177,0.07);
+}
+
+.option-item__text {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--off-white);
+  line-height: 1.5;
+}
+
+/* custom checkbox */
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 2px solid var(--muted);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  position: relative;
+  margin-top: 1px;
+  background: transparent;
+}
+.custom-checkbox:checked {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 1px; left: 4px;
+  width: 6px; height: 10px;
+  border: 2px solid var(--navy);
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+
+.edit-panel__actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* ── Input screen ────────────────────────────────────── */
+.input-screen {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.input-card {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem 3rem;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeUp 0.35s ease both;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text-input {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--off-white);
+  outline: none;
+  transition: border-color var(--transition);
+  width: 100%;
+}
+.text-input::placeholder { color: var(--muted); }
+.text-input:focus { border-color: rgba(0,201,177,0.6); }
+.text-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+/* ── Finished message ───────────────────────────────── */
+.finished-screen {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.finished-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(0,201,177,0.3);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  max-width: 420px;
+  box-shadow: 0 0 60px rgba(0,201,177,0.1), var(--shadow);
+  animation: fadeUp 0.35s ease both;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.finished-card__icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.finished-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.04em;
+}
+
+.finished-card__body {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 520px) {
+  .card, .edit-panel, .input-card { padding: 1.75rem 1.5rem; }
+  .card__actions, .edit-panel__actions { flex-direction: column; }
+  .btn { flex: none; }
+}
